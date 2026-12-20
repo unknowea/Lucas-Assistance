@@ -9,8 +9,12 @@
 <meta property="og:description" content="Cloned LUCAS Command Center interface from unknowea/lucasassistance." />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="/src/assets/images/lucas_code_brand_logo_1797762956488.jpg" />
+<link rel="icon" type="image/jpeg" href="/src/assets/images/lucas_code_brand_logo_1797762956488.jpg" />
+<link rel="apple-touch-icon" href="/src/assets/images/lucas_code_brand_logo_1797762956488.jpg" />
 <style>
 :root{
+  color-scheme:dark;
   --core:#ffb030; --bg:#040814; --cyan:#00f0ff; --teal:#0088cc; --txt:#cdefff;
   --dim:rgba(150,225,255,.55); --line:rgba(0,200,255,.24);
   --ok:#38ffb0; --warn:#ffb020; --bad:#ff5470;
@@ -33,10 +37,10 @@ button{font-family:inherit}
 #side{display:flex;flex-direction:column;gap:10px;min-height:0;border:1px solid var(--line);border-radius:12px;padding:14px 12px;
   background:linear-gradient(180deg,rgba(8,26,52,.75),rgba(4,12,28,.85));box-shadow:inset 0 0 24px rgba(0,160,255,.06),0 0 18px rgba(0,200,255,.07)}
 .logo{display:flex;align-items:center;gap:10px;padding:2px 4px 12px;border-bottom:1px solid var(--line)}
-.logomark{width:38px;height:38px;border-radius:50%;border:2px solid var(--cyan);
-  box-shadow:0 0 14px var(--cyan),inset 0 0 10px rgba(0,240,255,.4);display:grid;place-items:center;position:relative;flex:none}
-.logomark::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
-.logomark::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px dashed rgba(0,240,255,.6);animation:spin 9s linear infinite}
+.logomark{width:42px;height:42px;border-radius:11px;overflow:hidden;position:relative;flex:none;
+  border:1px solid rgba(0,240,255,.55);background:#040814;
+  box-shadow:0 0 12px rgba(0,240,255,.45)}
+.logomark img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.48)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .logo b{display:block;font-size:17px;letter-spacing:.22em;text-shadow:0 0 12px var(--cyan);color:#fff}
 .logo small{font-size:8.5px;color:var(--dim);letter-spacing:.2em}
@@ -319,8 +323,12 @@ button{font-family:inherit}
 #timers{position:absolute;top:0;left:50%;transform:translateX(-50%);display:flex;gap:6px;
   flex-wrap:wrap;justify-content:center;max-width:62%;z-index:3}
 .tmr{border:1px solid rgba(255,176,48,.6);border-radius:14px;padding:3px 10px;font-size:10px;
-  background:rgba(0,0,0,.5);color:#fff;text-shadow:0 0 8px var(--core)}
-.tmr.fin{animation:pulse .5s infinite;background:rgba(255,176,48,.35)}
+  background:rgba(0,0,0,.6);color:#fff;text-shadow:0 0 8px var(--core);display:inline-flex;align-items:center;gap:6px}
+.tmr.fin{animation:pulse .65s infinite;background:rgba(255,176,48,.38);border-color:var(--core);cursor:pointer;
+  box-shadow:0 0 16px rgba(255,176,48,.65)}
+.tmr .tstop{border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.45);color:#fff;border-radius:10px;
+  padding:1px 7px;font-size:9px;letter-spacing:.1em;cursor:pointer;font-family:inherit}
+.tmr .tstop:hover{background:#ff5470;border-color:#ff5470}
 
 /* boot */
 #boot{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;
@@ -333,7 +341,11 @@ button{font-family:inherit}
 .bl i:nth-child(2){inset:14px;border-color:transparent var(--cyan) transparent var(--cyan);animation:spin 3s linear infinite}
 .bl i:nth-child(3){inset:30px;border-color:var(--teal) transparent var(--teal) transparent;animation:spin 5s linear infinite reverse}
 .bl i:nth-child(4){inset:48px;box-shadow:0 0 28px var(--cyan),inset 0 0 28px rgba(0,240,255,.5)}
-.bl b{position:relative;font-size:21px;letter-spacing:.2em;padding-left:.2em;color:#fff;text-shadow:0 0 14px var(--cyan)}
+.bl .bl-mark{position:relative;width:92px;height:92px;border-radius:20px;overflow:hidden;z-index:2;
+  border:1.5px solid rgba(0,240,255,.7);background:#040814;
+  box-shadow:0 0 24px rgba(0,240,255,.65)}
+.bl .bl-mark img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.48)}
+.bl-title{font-size:24px;letter-spacing:.36em;padding-left:.36em;color:#fff;text-shadow:0 0 16px var(--cyan);margin-top:-12px}
 #boot p{font-size:10px;color:var(--dim);letter-spacing:.3em}
 #boot .btn{padding:12px 28px;font-size:12px;border-color:var(--cyan)}
 .bootin{width:min(320px,80vw);text-align:center;background:rgba(0,240,255,.06);border:1px solid var(--line);
@@ -347,43 +359,131 @@ button{font-family:inherit}
 #settings.open{display:flex}
 .modal{border:1px solid var(--line);border-radius:14px;padding:22px;width:min(520px,100%);
   background:linear-gradient(180deg,rgba(8,26,52,.98),rgba(4,12,28,.98));
-  box-shadow:0 0 40px rgba(0,240,255,.25); max-height: 90vh; overflow-y: auto;}
+  box-shadow:0 0 40px rgba(0,240,255,.25);max-height:90vh;overflow-y:auto;
+  color-scheme:dark;scrollbar-width:thin;scrollbar-color:rgba(0,240,255,.35) rgba(0,20,40,.5)}
+.modal::-webkit-scrollbar{width:7px}
+.modal::-webkit-scrollbar-track{background:rgba(0,18,38,.7);border-radius:8px}
+.modal::-webkit-scrollbar-thumb{background:rgba(0,240,255,.32);border-radius:8px;border:1px solid rgba(0,240,255,.15)}
+.modal::-webkit-scrollbar-thumb:hover{background:rgba(0,240,255,.55)}
+.modal textarea::-webkit-scrollbar{width:6px}
+.modal textarea::-webkit-scrollbar-track{background:rgba(0,14,30,.6);border-radius:6px}
+.modal textarea::-webkit-scrollbar-thumb{background:rgba(0,240,255,.28);border-radius:6px}
 .modal h3{font-size:12px;letter-spacing:.24em;color:#8cefff;margin-bottom:16px;text-transform:uppercase}
-.modal label{display:block;font-size:10px;letter-spacing:.14em;color:var(--dim);margin:10px 0 4px;text-transform:uppercase}
-.modal input,.modal textarea,.modal select{width:100%;background:rgba(0,240,255,.05);border:1px solid var(--line);
-  border-radius:8px;color:#e6fbff;font-family:inherit;padding:9px 11px;font-size:12px;outline:0}
-.modal select{appearance:none;cursor:pointer}
+.modal label{display:block;font-size:10px;letter-spacing:.14em;color:var(--dim);margin:12px 0 5px;text-transform:uppercase}
+.modal input,.modal textarea,.modal select{width:100%;background:rgba(4,20,42,.85);border:1px solid var(--line);
+  border-radius:8px;color:#e6fbff;font-family:inherit;padding:10px 12px;font-size:12px;outline:0;transition:.16s}
+.modal select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:36px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2300f0ff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center}
+.modal select option{background:#06182e;color:#e6fbff;padding:8px}
+.modal input[type="file"]{padding:6px 8px;cursor:pointer;color:var(--dim)}
+.modal input[type="file"]::file-selector-button{margin-right:10px;padding:6px 12px;border-radius:6px;
+  border:1px solid rgba(0,240,255,.45);background:rgba(0,240,255,.12);color:#9bf5ff;font-family:inherit;
+  font-size:10.5px;letter-spacing:.08em;cursor:pointer;transition:.16s}
+.modal input[type="file"]::file-selector-button:hover{background:rgba(0,240,255,.26);color:#fff;box-shadow:0 0 10px rgba(0,240,255,.3)}
 .modal textarea{resize:vertical;min-height:90px;line-height:1.5}
 .modal input:focus,.modal textarea:focus,.modal select:focus{border-color:var(--cyan);box-shadow:0 0 12px rgba(0,240,255,.35)}
-.modal .row{display:flex;gap:8px;margin-top:16px;justify-content:flex-end}
-.modal .btn{padding:9px 18px;height:auto}
+.modal .row{display:flex;gap:10px;margin-top:20px;justify-content:flex-end;align-items:center}
+.modal .btn{padding:8px 16px;height:auto;font-size:11px;font-weight:600;letter-spacing:.1em;border-radius:8px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .16s ease;
+  border:1px solid rgba(0,240,255,.38);background:rgba(0,240,255,.09);color:#b7f6ff}
+.modal .btn:hover{transform:translateY(-1px);background:rgba(0,240,255,.22);border-color:var(--cyan);
+  color:#fff;box-shadow:0 0 14px rgba(0,240,255,.35)}
+.modal .btn:active{transform:translateY(0)}
+.modal .btn-test{border-color:rgba(0,240,255,.6);background:linear-gradient(135deg,rgba(0,200,255,.24),rgba(0,110,190,.16));color:#e6fbff}
+.modal .btn-stop{border-color:rgba(255,84,112,.45);background:rgba(255,84,112,.1);color:#ff9cae}
+.modal .btn-stop:hover{background:rgba(255,84,112,.24);border-color:#ff5470;color:#fff;box-shadow:0 0 14px rgba(255,84,112,.35)}
+.modal .btn-clear{border-color:rgba(255,176,48,.45);background:rgba(255,176,48,.09);color:#ffd280}
+.modal .btn-clear:hover{background:rgba(255,176,48,.22);border-color:var(--core);color:#fff;box-shadow:0 0 14px rgba(255,176,48,.3)}
+.modal .btn-primary{padding:9px 22px;border-color:var(--cyan);color:#041224;
+  background:linear-gradient(135deg,#00f0ff,#00b4d8);box-shadow:0 0 16px rgba(0,240,255,.38)}
+.modal .btn-primary:hover{background:linear-gradient(135deg,#5ef7ff,#00d4ff);color:#020d1a;box-shadow:0 0 22px rgba(0,240,255,.6)}
+.modal .btn-ghost{border-color:rgba(150,225,255,.24);background:rgba(255,255,255,.03);color:var(--dim)}
+.modal .btn-ghost:hover{border-color:rgba(150,225,255,.55);background:rgba(255,255,255,.08);color:#fff;box-shadow:none}
+.modal .btn-group{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.cfg-collapse{margin-top:16px;border:1px solid var(--line);border-radius:10px;background:rgba(0,22,48,.48);overflow:hidden}
+.cfg-collapse summary{list-style:none;cursor:pointer;padding:11px 14px;font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:#9bf5ff;display:flex;align-items:center;justify-content:space-between;
+  user-select:none;transition:.16s}
+.cfg-collapse summary::-webkit-details-marker{display:none}
+.cfg-collapse summary::after{content:"▸";color:var(--cyan);font-size:12px;transition:transform .2s ease}
+.cfg-collapse[open] summary::after{transform:rotate(90deg)}
+.cfg-collapse summary:hover{background:rgba(0,240,255,.08);color:#fff}
+.cfg-collapse .cfg-body{padding:2px 14px 14px;border-top:1px solid rgba(0,200,255,.16)}
 .hint{font-size:9.5px;color:var(--dim);margin-top:6px;line-height:1.5}
+.modal select optgroup{background:#041224;color:#62dfff;font-style:normal;font-weight:700;padding:6px 4px}
 
-@media (max-width:1200px){
-  #app{grid-template-columns:64px minmax(0,1fr)}
-  .nv span:not(.ic){display:none}.logo div:last-child,.voicebox .vt,#wave,#voiceState,.vhint,.credit{display:none}
+@media (max-width:1240px){
+  #app{grid-template-columns:68px minmax(0,1fr);gap:10px;padding:10px}
+  #side{padding:12px 8px;align-items:center}
+  .logo{padding:2px 0 10px;justify-content:center;width:100%}
+  .logo div:last-child{display:none}
+  #nav{width:100%}
+  .nv{justify-content:center;padding:9px 0}
+  .nv span:not(.ic){display:none}
+  .voicebox{padding:8px 6px;width:100%}
+  .voicebox .vt,#wave,#voiceState,.vhint,.credit{display:none}
+  .micbig{width:42px;height:42px}
+  .micbig svg{width:18px;height:18px}
+  .sbtn{width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:16px}
+  .sbtn .stxt{display:none}
   .op small{display:none}
-  #grid{grid-template-rows:460px auto auto}
+  #top{padding:0 12px}
+  #top .sys{padding:5px 9px;font-size:9px;letter-spacing:.1em}
+  #clock{font-size:21px}
+  #grid{grid-template-rows:460px auto auto auto}
+  #pCore{grid-column:1/7;grid-row:1}
+  #pChat{grid-column:7/13;grid-row:1}
+  #pObj{grid-column:1/7;grid-row:2}
+  #pTl{grid-column:7/13;grid-row:2}
+  #pMon{grid-column:1/7;grid-row:3}
+  #pWx{grid-column:7/13;grid-row:3}
+  #pMem{grid-column:1/5;grid-row:4}
+  #pQuick{grid-column:5/13;grid-row:4}
+  .coreRow{grid-template-columns:120px minmax(0,1fr)}
+  #talkBtn{min-width:210px;padding:8px 20px}
+  .info{gap:12px}
 }
-@media (max-width:900px){
+@media (max-width:980px){
   html,body{overflow:auto}
-  #app{height:auto;grid-template-columns:minmax(0,1fr);padding:8px}#side{display:none}
-  #top{grid-template-columns:1fr;gap:8px;padding:10px}.tr{justify-content:center;flex-wrap:wrap}
-  #main{grid-template-rows:auto}
-  #grid{grid-template-columns:1fr;grid-template-rows:none;overflow:visible}
-  #grid>.box{grid-column:1/-1 !important;grid-row:auto !important;min-height:340px}
-  #pChat{min-height:420px;max-height:520px}
-  .coreRow{grid-template-columns:1fr}#mods{display:none}
-  #bar{grid-template-columns:1fr;padding:10px}.info{display:none}.bright{justify-content:center}
+  #app{height:auto;min-height:100vh;grid-template-columns:minmax(0,1fr);padding:8px;gap:8px}
+  #side{display:none}
+  #main{grid-template-rows:auto;gap:10px}
+  #top{grid-template-columns:1fr;gap:8px;padding:10px;justify-items:center}
+  #top .sys{width:auto}
+  .tr{justify-content:center;flex-wrap:wrap;gap:6px}
+  #grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;overflow:visible;gap:10px}
+  #pCore{grid-column:1/-1;grid-row:auto;min-height:380px}
+  #pChat{grid-column:1/-1;grid-row:auto;min-height:420px;max-height:540px}
+  #pObj,#pTl,#pMon,#pWx,#pMem,#pQuick{grid-column:span 1;grid-row:auto;min-height:200px}
+  .coreRow{grid-template-columns:1fr}
+  #mods{display:none}
+  #bar{grid-template-columns:1fr;padding:10px;gap:8px}
+  .info{display:none}
+  .bright{justify-content:center}
   #talkBtn{min-width:0;width:100%}
-  .chat-sidebar{width:110px;}
+  .chat-sidebar{width:110px}
+  #settings{padding:12px}
+  .modal{padding:16px;width:100%;max-height:92vh}
+}
+@media (max-width:620px){
+  #grid{grid-template-columns:1fr}
+  #pObj,#pTl,#pMon,#pWx,#pMem,#pQuick{grid-column:1/-1;min-height:175px}
+  #clock{font-size:19px}
+  #date{font-size:9.5px}
+  .qgrid{grid-template-columns:1fr}
+  .modal .row{flex-wrap:wrap}
+  .modal .row .btn{flex:1}
+  .modal .btn-group .btn{flex:1 1 auto}
+  .chat-sidebar{display:none}
 }
 </style>
 </head>
 <body>
 
 <div id="boot">
-  <div class="bl"><i></i><i></i><i></i><i></i><b>LUCAS</b></div>
+  <div class="bl"><i></i><i></i><i></i><i></i><div class="bl-mark"><img src="/src/assets/images/lucas_code_brand_logo_1797762956488.jpg" alt="LUCAS Logo" referrerPolicy="no-referrer"></div></div>
+  <b class="bl-title">LUCAS</b>
   <p>LOGICAL UNIFIED CONTROL &amp; ASSISTANT SYSTEM</p>
   <p id="bootCreator" style="margin-top:-16px;color:#ffcf7a;letter-spacing:.22em"></p>
   <input id="bootName" class="bootin" type="text" maxlength="40" placeholder="Enter your name (or skip)…" autocomplete="off" spellcheck="false">
@@ -392,7 +492,7 @@ button{font-family:inherit}
 
 <div id="app">
   <aside id="side">
-    <div class="logo"><div class="logomark"></div><div><b>LUCAS</b><small>COMMAND CENTER</small></div></div>
+    <div class="logo"><div class="logomark"><img src="/src/assets/images/lucas_code_brand_logo_1797762956488.jpg" alt="LUCAS Logo" referrerPolicy="no-referrer"></div><div><b>LUCAS</b><small>COMMAND CENTER</small></div></div>
     <nav id="nav"></nav>
     <div class="voicebox">
       <div class="vt"><span>VOICE STATUS</span><i id="vdot">●</i></div>
@@ -403,7 +503,7 @@ button{font-family:inherit}
       </div>
       <div class="vhint">Hold to Speak</div>
     </div>
-    <button class="sbtn" id="settingsBtn">⚙ SETTINGS</button>
+    <button class="sbtn" id="settingsBtn" title="Settings"><span class="sic">⚙</span><span class="stxt"> SETTINGS</span></button>
     <div class="credit">CREATED BY<b>Beza Abera</b>FOUNDER &amp; CEO</div>
   </aside>
 
@@ -531,40 +631,104 @@ button{font-family:inherit}
 <div id="settings">
   <div class="modal">
     <h3>⚙ LUCAS Configuration</h3>
-    
-    <label>AI Provider</label>
-    <select id="cfgProvider">
-      <option value="gemini">Google Gemini</option>
-      <option value="groq">Groq (Llama 3)</option>
-      <option value="anthropic">Anthropic (Claude)</option>
+
+    <label>Timer Ringtone</label>
+    <select id="cfgRingtone">
+      <optgroup label="Holiday &amp; Celebrations">
+        <option value="jingle">🎄 Christmas Jingle Bells</option>
+        <option value="we_wish">🎅 We Wish You a Merry Christmas</option>
+        <option value="happy_bday">🎂 Happy Birthday</option>
+      </optgroup>
+      <optgroup label="Samsung Galaxy">
+        <option value="samsung_bubbles">🫧 Samsung · Bubbles</option>
+        <option value="samsung_s_bubbles">🫧 Samsung · S Bubbles</option>
+        <option value="samsung_horizon">Samsung · Over the Horizon</option>
+        <option value="samsung_morning">Samsung · Morning Flower</option>
+        <option value="samsung_whistle">Samsung · Whistle</option>
+        <option value="samsung_bells">Samsung · Galaxy Bells</option>
+        <option value="samsung_breeze">Samsung · Morning Breeze</option>
+        <option value="samsung_homecoming">Samsung · Homecoming</option>
+      </optgroup>
+      <optgroup label="Apple / iPhone">
+        <option value="apple_marimba">Apple · Marimba Classic</option>
+        <option value="apple_radar">Apple · Radar Alarm</option>
+        <option value="apple_reflection">Apple · Reflection Chime</option>
+        <option value="apple_opening">Apple · Opening</option>
+        <option value="apple_harp">Apple · Harp</option>
+        <option value="apple_strum">Apple · Strum</option>
+        <option value="apple_tri_tone">Apple · Tri-Tone</option>
+        <option value="apple_sencha">Apple · Sencha</option>
+        <option value="apple_apex">Apple · Apex</option>
+      </optgroup>
+      <optgroup label="Nokia">
+        <option value="nokia_tune">Nokia · Classic Tune</option>
+        <option value="nokia_espionage">Nokia · Espionage</option>
+        <option value="nokia_kick">Nokia · Kick</option>
+        <option value="nokia_msg">Nokia · Classic SMS</option>
+      </optgroup>
+      <optgroup label="Xiaomi / Redmi / POCO">
+        <option value="xiaomi_mi">Xiaomi · Mi Remix</option>
+        <option value="xiaomi_electronic">Xiaomi · Mi Electronic</option>
+        <option value="xiaomi_guitar">Xiaomi · Mi Acoustic</option>
+        <option value="xiaomi_sunrise">Xiaomi · Mi Sunrise</option>
+      </optgroup>
+      <optgroup label="Google Pixel">
+        <option value="pixel_chime">Pixel · Material Chime</option>
+        <option value="pixel_bright">Pixel · Bright Morning</option>
+        <option value="pixel_calm">Pixel · Gentle Breeze</option>
+      </optgroup>
+      <optgroup label="Other Iconic Brands">
+        <option value="oneplus_tune">OnePlus · Meet</option>
+        <option value="huawei_tune">Huawei · Tune Living</option>
+        <option value="moto_hello">Motorola · Hello Moto</option>
+        <option value="sony_xperia">Sony · Xperia Pulse</option>
+        <option value="lg_life">LG · Life's Good</option>
+        <option value="bb_spirit">BlackBerry · Spirit</option>
+      </optgroup>
+      <optgroup label="Retro Games &amp; 8-Bit">
+        <option value="mario_coin">Retro · 8-Bit Jump &amp; Coin</option>
+        <option value="tetris_korobeiniki">Retro · Block Theme</option>
+        <option value="zelda_lullaby">Retro · Treasure Fanfare</option>
+        <option value="arcade_up">Retro · Arcade Power-Up</option>
+      </optgroup>
+      <optgroup label="Classical &amp; Alarms">
+        <option value="beethoven_ode">Classical · Ode to Joy</option>
+        <option value="fur_elise">Classical · Für Elise</option>
+        <option value="twinkle">Soft · Twinkle Chime</option>
+        <option value="submarine">Alert · Sonar Ping</option>
+        <option value="siren_soft">Alarm · Urgent Pulse</option>
+        <option value="digital_watch">Alarm · Digital Watch Beep</option>
+      </optgroup>
+      <optgroup label="LUCAS Originals &amp; Custom">
+        <option value="aurora">Aurora Pulse (Built-in Melody)</option>
+        <option value="cyber">Cyber Horizon (Arpeggio)</option>
+        <option value="chime">Horizon Chime (Soft Bell)</option>
+        <option value="classic">Classic Alarm (Crisp Beep)</option>
+        <option value="custom">Custom Uploaded Song</option>
+      </optgroup>
     </select>
 
-    <label>Provider API Key (Gemini / Groq / Anthropic)</label>
-    <input id="cfgKey" type="password" placeholder="Paste your API key here…" autocomplete="off">
-    
-    <label>Model Name</label>
-    <input id="cfgModel" type="text" placeholder="gemini-1.5-flash">
-    
-    <label>System Prompt</label>
-    <textarea id="cfgSys"></textarea>
+    <label>Custom Timer Song (MP3 / WAV / OGG / M4A)</label>
+    <input id="cfgSound" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a">
+    <div class="hint" id="cfgSoundStatus">No custom song saved. Upload up to 10MB — it will loop as your timer ringtone.</div>
 
-    <hr style="border-color:var(--line); margin: 20px 0;">
+    <div class="btn-group">
+      <button type="button" class="btn btn-test" id="cfgTestSound">▶ TEST RINGTONE</button>
+      <button type="button" class="btn btn-stop" id="cfgStopSound">■ STOP</button>
+      <button type="button" class="btn btn-clear" id="cfgClearSound" style="display:none">✕ CLEAR SONG</button>
+    </div>
 
-    <label>ElevenLabs API Key (Optional - for premium voice)</label>
-    <input id="cfgElevenKey" type="password" placeholder="Paste ElevenLabs API key…" autocomplete="off">
-    
-    <label>ElevenLabs Voice ID (Default: Adam)</label>
-    <input id="cfgElevenVoice" type="text" placeholder="pNInz6obpgDQGcFmaJgB">
+    <hr style="border-color:var(--line); margin: 18px 0;">
 
-    <hr style="border-color:var(--line); margin: 20px 0;">
-
-    <label>Custom Timer Sound (Optional MP3)</label>
-    <input id="cfgSound" type="file" accept="audio/mp3, audio/wav, audio/ogg, audio/m4a">
-    <div class="hint">Upload an MP3 to play when a timer finishes. (Max 2MB). Leave blank to use the default sci-fi beep.</div>
+    <label>App Logo / Favicon</label>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap">
+      <img src="/src/assets/images/lucas_code_brand_logo_1797762956488.jpg" alt="LUCAS Logo" referrerPolicy="no-referrer" style="width:52px;height:52px;border-radius:10px;border:1px solid var(--cyan);object-fit:cover;box-shadow:0 0 12px rgba(0,240,255,.35)">
+      <a class="btn btn-test" href="/src/assets/images/lucas_code_brand_logo_1797762956488.jpg" download="lucas-logo.jpg" style="text-decoration:none">⬇ DOWNLOAD LOGO</a>
+    </div>
 
     <div class="row">
-      <button class="btn" id="cfgCancel">CANCEL</button>
-      <button class="btn" id="cfgSave">SAVE</button>
+      <button type="button" class="btn btn-ghost" id="cfgCancel">CANCEL</button>
+      <button type="button" class="btn btn-primary" id="cfgSave">✓ SAVE</button>
     </div>
   </div>
 </div>
@@ -640,62 +804,1043 @@ function showOperator(){
 showOperator();
 
 /* ============================================================
-   Audio Engine (Timer Sounds)
+   Audio Engine (Timer Ringtones & Custom Song Storage)
    ============================================================ */
 let audioCtx = null;
+let ringtoneTone = store.get('lucas.ringtone', 'aurora');
+let customSongName = store.get('lucas.timerSoundName', '');
+let customSongCache = null; // { dataUrl/blobUrl, name, isObjectUrl }
+let activeAlarmLoop = null;
+let activeAlarmAudio = null;
+let activeAlarmAutoStop = null;
+let alarmRinging = false;
+
+const SOUND_DB_NAME = 'lucas_audio_db';
+const SOUND_STORE = 'sounds';
+const SOUND_KEY = 'timer_ringtone';
+
+function openSoundDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+    const req = indexedDB.open(SOUND_DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(SOUND_STORE)) {
+        req.result.createObjectStore(SOUND_STORE);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveCustomRingtone(blobOrDataUrl, name) {
+  customSongName = name || 'Custom Song';
+  store.set('lucas.timerSoundName', customSongName);
+  let blob = blobOrDataUrl;
+  if (typeof blobOrDataUrl === 'string') {
+    const res = await fetch(blobOrDataUrl);
+    blob = await res.blob();
+  }
+  try {
+    const db = await openSoundDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(SOUND_STORE, 'readwrite');
+      tx.objectStore(SOUND_STORE).put({ blob, name: customSongName }, SOUND_KEY);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+  } catch (e) {
+    // Fallback to localStorage for smaller files
+    if (typeof blobOrDataUrl === 'string') {
+      try { localStorage.setItem('lucas.timerSound', blobOrDataUrl); } catch (_) {}
+    }
+  }
+  if (customSongCache && customSongCache.isObjectUrl) {
+    try { URL.revokeObjectURL(customSongCache.url); } catch (_) {}
+  }
+  customSongCache = { url: URL.createObjectURL(blob), name: customSongName, isObjectUrl: true };
+  ringtoneTone = 'custom';
+  store.set('lucas.ringtone', 'custom');
+  updateRingtoneUI();
+}
+
+async function loadCustomRingtone() {
+  if (customSongCache && customSongCache.url) return customSongCache;
+  try {
+    const db = await openSoundDB();
+    const record = await new Promise((resolve, reject) => {
+      const tx = db.transaction(SOUND_STORE, 'readonly');
+      const req = tx.objectStore(SOUND_STORE).get(SOUND_KEY);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+    db.close();
+    if (record && record.blob) {
+      customSongName = record.name || customSongName || 'Custom Song';
+      customSongCache = { url: URL.createObjectURL(record.blob), name: customSongName, isObjectUrl: true };
+      return customSongCache;
+    }
+  } catch (e) {}
+  try {
+    const legacy = localStorage.getItem('lucas.timerSound');
+    if (legacy) {
+      customSongName = customSongName || 'Custom Song';
+      customSongCache = { url: legacy, name: customSongName, isObjectUrl: false };
+      return customSongCache;
+    }
+  } catch (e) {}
+  return null;
+}
+
+async function clearCustomRingtone() {
+  stopTimerSound();
+  try {
+    const db = await openSoundDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(SOUND_STORE, 'readwrite');
+      tx.objectStore(SOUND_STORE).delete(SOUND_KEY);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+  } catch (e) {}
+  try { localStorage.removeItem('lucas.timerSound'); } catch (e) {}
+  if (customSongCache && customSongCache.isObjectUrl) {
+    try { URL.revokeObjectURL(customSongCache.url); } catch (_) {}
+  }
+  customSongCache = null;
+  customSongName = '';
+  store.set('lucas.timerSoundName', '');
+  if (ringtoneTone === 'custom') {
+    ringtoneTone = 'aurora';
+    store.set('lucas.ringtone', 'aurora');
+  }
+  updateRingtoneUI();
+}
+
+function updateRingtoneUI() {
+  const statusEl = $('cfgSoundStatus');
+  const clearBtn = $('cfgClearSound');
+  const sel = $('cfgRingtone');
+  if (sel) sel.value = ringtoneTone;
+  if (!statusEl) return;
+  if (customSongName || (customSongCache && customSongCache.url)) {
+    statusEl.textContent = `Saved song: ${customSongName || 'Custom Song'}. Will loop until you press STOP.`;
+    statusEl.style.color = 'var(--ok)';
+    if (clearBtn) clearBtn.style.display = 'inline-flex';
+  } else {
+    statusEl.textContent = 'No custom song saved. Upload up to 10MB — it will loop as your timer ringtone.';
+    statusEl.style.color = 'var(--dim)';
+    if (clearBtn) clearBtn.style.display = 'none';
+  }
+}
+
+let masterBus = null;
+let echoBus = null;
+
 function initAudio() {
   try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      masterBus = audioCtx.createGain();
+      masterBus.gain.value = 0.92;
+      const comp = audioCtx.createDynamicsCompressor();
+      comp.threshold.value = -14;
+      comp.knee.value = 18;
+      comp.ratio.value = 3;
+      masterBus.connect(comp);
+      comp.connect(audioCtx.destination);
+
+      // Subtle warm room echo for richer, real-phone chime & marimba presence
+      echoBus = audioCtx.createGain();
+      echoBus.gain.value = 0.24;
+      const delay = audioCtx.createDelay(0.5);
+      delay.delayTime.value = 0.19;
+      const damp = audioCtx.createBiquadFilter();
+      damp.type = 'lowpass';
+      damp.frequency.value = 2800;
+      const fb = audioCtx.createGain();
+      fb.gain.value = 0.28;
+      echoBus.connect(delay);
+      delay.connect(damp);
+      damp.connect(fb);
+      fb.connect(delay);
+      damp.connect(masterBus);
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
   } catch(e) {}
 }
 
-function playDefaultBeep() {
-  if (!audioCtx) {
-    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
+function getOut(wet = 0.22) {
+  if (!masterBus) return audioCtx.destination;
+  return wet > 0 && echoBus ? { dry: masterBus, wet: echoBus, wetAmt: wet } : { dry: masterBus, wet: null, wetAmt: 0 };
+}
+
+function connectOut(node, wet = 0.22) {
+  const o = getOut(wet);
+  node.connect(o.dry);
+  if (o.wet && o.wetAmt > 0) {
+    const g = audioCtx.createGain();
+    g.gain.value = o.wetAmt;
+    node.connect(g);
+    g.connect(o.wet);
   }
+}
+
+function scheduleTone(freq, start, dur, type = 'sine', vol = 0.16, slideTo = null) {
   if (!audioCtx) return;
-  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, start);
+  if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, start + dur);
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(vol, start + Math.min(0.018, dur * 0.18));
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+  osc.connect(gain);
+  connectOut(gain, 0.20);
+  osc.start(start);
+  osc.stop(start + dur + 0.04);
+}
 
-  for (let i=0; i<3; i++) {
-    const startTime = audioCtx.currentTime + i * 0.3;
-    const osc = audioCtx.createOscillator();
+// Multi-instrument synth voices for authentic phone-style ringtones
+function playInst(inst, freq, start, dur, vol = 0.2, slideTo = null) {
+  if (!audioCtx) return;
+  const end = start + dur + 0.08;
+  if (inst === 'bubble') {
+    // Glassy Samsung Bubbles water-drop pop: rapid upward sine chirp + airy harmonic blip
+    const o1 = audioCtx.createOscillator();
+    const g1 = audioCtx.createGain();
+    o1.type = 'sine';
+    o1.frequency.setValueAtTime(freq * 0.56, start);
+    o1.frequency.exponentialRampToValueAtTime(freq * 1.18, start + Math.min(0.095, dur * 0.72));
+    o1.frequency.exponentialRampToValueAtTime(freq * 1.02, start + dur);
+    g1.gain.setValueAtTime(0.0001, start);
+    g1.gain.exponentialRampToValueAtTime(vol, start + 0.012);
+    g1.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    o1.connect(g1);
+    connectOut(g1, 0.45);
+    o1.start(start);
+    o1.stop(end);
+    // Tiny sparkling droplet overtone
+    const o2 = audioCtx.createOscillator();
+    const g2 = audioCtx.createGain();
+    o2.type = 'sine';
+    o2.frequency.setValueAtTime(freq * 2.0, start + 0.01);
+    o2.frequency.exponentialRampToValueAtTime(freq * 2.8, start + 0.06);
+    g2.gain.setValueAtTime(0.0001, start + 0.01);
+    g2.gain.exponentialRampToValueAtTime(vol * 0.28, start + 0.02);
+    g2.gain.exponentialRampToValueAtTime(0.0001, start + Math.min(0.11, dur));
+    o2.connect(g2);
+    connectOut(g2, 0.4);
+    o2.start(start + 0.01);
+    o2.stop(end);
+    return;
+  }
+  if (inst === 'marimba') {
+    // Warm woody iPhone Marimba: fundamental + 4th harmonic mallet click
+    const o1 = audioCtx.createOscillator();
+    const g1 = audioCtx.createGain();
+    o1.type = 'sine';
+    o1.frequency.setValueAtTime(freq, start);
+    g1.gain.setValueAtTime(0.0001, start);
+    g1.gain.exponentialRampToValueAtTime(vol, start + 0.006);
+    g1.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    o1.connect(g1);
+    connectOut(g1, 0.22);
+    o1.start(start); o1.stop(end);
+
+    const o2 = audioCtx.createOscillator();
+    const g2 = audioCtx.createGain();
+    o2.type = 'triangle';
+    o2.frequency.setValueAtTime(freq * 3.98, start);
+    g2.gain.setValueAtTime(0.0001, start);
+    g2.gain.exponentialRampToValueAtTime(vol * 0.34, start + 0.004);
+    g2.gain.exponentialRampToValueAtTime(0.0001, start + Math.min(0.055, dur * 0.45));
+    o2.connect(g2);
+    connectOut(g2, 0.12);
+    o2.start(start); o2.stop(end);
+    return;
+  }
+  if (inst === 'bell') {
+    // Shimmering FM-inspired metallic chime/bell (Reflection, Galaxy Bells, Jingle Bells)
+    [[1, 1.0, 1.0], [2.0, 0.38, 0.72], [2.756, 0.22, 0.45], [4.07, 0.11, 0.28]].forEach(([ratio, amp, decay]) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(freq * ratio, start);
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(vol * amp, start + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + dur * decay);
+      o.connect(g);
+      connectOut(g, 0.42);
+      o.start(start); o.stop(start + dur * decay + 0.05);
+    });
+    return;
+  }
+  if (inst === 'strings') {
+    // Lush detuned orchestral-synth swell (Samsung Over the Horizon)
+    const lp = audioCtx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(900, start);
+    lp.frequency.exponentialRampToValueAtTime(2600, start + dur * 0.35);
+    lp.frequency.exponentialRampToValueAtTime(1100, start + dur);
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.linearRampToValueAtTime(vol, start + Math.min(0.09, dur * 0.28));
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    lp.connect(g);
+    connectOut(g, 0.48);
+    [-6, 6].forEach(det => {
+      const o = audioCtx.createOscillator();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(freq, start);
+      o.detune.setValueAtTime(det, start);
+      o.connect(lp);
+      o.start(start); o.stop(end);
+    });
+    return;
+  }
+  if (inst === 'whistle') {
+    // Airy Samsung Whistle with smooth vibrato LFO & glide
+    const o = audioCtx.createOscillator();
+    const lfo = audioCtx.createOscillator();
+    const lg = audioCtx.createGain();
+    const g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq, start);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, start + dur * 0.65);
+    lfo.frequency.setValueAtTime(6.2, start);
+    lg.gain.setValueAtTime(freq * 0.014, start);
+    lfo.connect(lg); lg.connect(o.frequency);
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.exponentialRampToValueAtTime(vol, start + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    o.connect(g); connectOut(g, 0.36);
+    o.start(start); lfo.start(start);
+    o.stop(end); lfo.stop(end);
+    return;
+  }
+  if (inst === 'nokia') {
+    // Crisp nostalgic Nokia monophonic square softened slightly
+    const o = audioCtx.createOscillator();
+    const lp = audioCtx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(2400, start);
+    const g = audioCtx.createGain();
+    o.type = 'square';
+    o.frequency.setValueAtTime(freq, start);
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.linearRampToValueAtTime(vol, start + 0.008);
+    g.gain.setValueAtTime(vol * 0.88, start + Math.max(0.02, dur * 0.78));
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    o.connect(lp); lp.connect(g); connectOut(g, 0.14);
+    o.start(start); o.stop(end);
+    return;
+  }
+  if (inst === 'radar') {
+    // Punchy dual-harmonic brassy iPhone Radar pulse
+    const lp = audioCtx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(3200, start);
+    lp.frequency.exponentialRampToValueAtTime(1100, start + dur);
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.exponentialRampToValueAtTime(vol, start + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    lp.connect(g); connectOut(g, 0.25);
+    [1, 1.5].forEach((r, i) => {
+      const o = audioCtx.createOscillator();
+      o.type = i === 0 ? 'sawtooth' : 'square';
+      o.frequency.setValueAtTime(freq * r, start);
+      const pg = audioCtx.createGain();
+      pg.gain.value = i === 0 ? 0.85 : 0.22;
+      o.connect(pg); pg.connect(lp);
+      o.start(start); o.stop(end);
+    });
+    return;
+  }
+  // Fallback default pluck
+  scheduleTone(freq, start, dur, 'triangle', vol, slideTo);
+}
+
+function scheduleSleighBell(start, vol = 0.05) {
+  if (!audioCtx) return;
+  try {
+    const len = Math.floor(audioCtx.sampleRate * 0.06);
+    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.25));
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    const hp = audioCtx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.setValueAtTime(6200, start);
     const gain = audioCtx.createGain();
-    osc.connect(gain);
+    gain.gain.setValueAtTime(vol, start);
+    src.connect(hp);
+    hp.connect(gain);
     gain.connect(audioCtx.destination);
-    osc.type = 'square';
-    osc.frequency.setValueAtTime(880, startTime);
-    osc.frequency.exponentialRampToValueAtTime(440, startTime + 0.2);
-    gain.gain.setValueAtTime(0.3, startTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.2);
-    osc.start(startTime);
-    osc.stop(startTime + 0.2);
-  }
+    src.start(start);
+  } catch (e) {}
 }
 
-function playTimerSound() {
-  initAudio();
-  const customSoundData = localStorage.getItem('lucas.timerSound');
-  if (customSoundData) {
-    try {
-      const audio = new Audio(customSoundData);
-      audio.volume = 1.0;
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(e => {
-          console.warn("Custom alarm blocked, using default beep.", e);
-          playDefaultBeep();
-        });
-      }
-    } catch(e) {
-      playDefaultBeep();
+const RINGTONES = {
+  jingle: {
+    len: 7600,
+    play(t) {
+      const E5 = 659.25, F5 = 698.46, G5 = 783.99, C5 = 523.25, D5 = 587.33;
+      const C4 = 261.63, F4 = 349.23, G3 = 196.00;
+      const b = 0.23;
+      const melody = [
+        [E5, 0, 0.9], [E5, 1, 0.9], [E5, 2, 1.8],
+        [E5, 4, 0.9], [E5, 5, 0.9], [E5, 6, 1.8],
+        [E5, 8, 0.9], [G5, 9, 0.9], [C5, 10, 1.35], [D5, 11.5, 0.45], [E5, 12, 3.2],
+        [F5, 16, 0.9], [F5, 17, 0.9], [F5, 18, 1.35], [F5, 19.5, 0.45],
+        [F5, 20, 0.9], [E5, 21, 0.9], [E5, 22, 0.9], [E5, 23, 0.45], [E5, 23.5, 0.45],
+        [E5, 24, 0.9], [D5, 25, 0.9], [D5, 26, 0.9], [E5, 27, 0.9], [D5, 28, 1.7], [G5, 30, 1.9]
+      ];
+      melody.forEach(([f, beat, dur]) => playInst('bell', f, t + beat * b, dur * b * 1.15, 0.17));
+      [[C4, 0, 4], [C4, 4, 4], [C4, 8, 8], [F4, 16, 4], [C4, 20, 4], [G3, 24, 8]].forEach(([f, beat, dur]) => {
+        playInst('strings', f, t + beat * b, dur * b * 0.92, 0.085);
+      });
+      for (let i = 0; i < 32; i++) scheduleSleighBell(t + i * b, i % 2 === 0 ? 0.065 : 0.036);
     }
-  } else {
-    playDefaultBeep();
+  },
+  samsung_bubbles: {
+    len: 3200,
+    play(t) {
+      // Authentic bubbly cascading water-drop Samsung Bubbles ringtone feel
+      const drops = [
+        [523.25, 0.00, 0.17], [659.25, 0.13, 0.16], [783.99, 0.25, 0.18], [1046.5, 0.39, 0.22],
+        [659.25, 0.62, 0.15], [783.99, 0.74, 0.17], [987.77, 0.87, 0.19], [1318.5, 1.02, 0.26],
+        [1174.66, 1.32, 0.16], [987.77, 1.46, 0.15], [783.99, 1.60, 0.18], [1046.5, 1.76, 0.24],
+        [880.00, 2.02, 0.15], [1046.5, 2.16, 0.17], [1318.5, 2.30, 0.22], [1567.98, 2.48, 0.32]
+      ];
+      drops.forEach(([f, o, d]) => playInst('bubble', f, t + o, d, 0.24));
+      // Soft sparkling tail pops
+      [1760, 1318.5, 1567.98].forEach((f, i) => playInst('bubble', f, t + 2.72 + i * 0.11, 0.14, 0.12));
+    }
+  },
+  samsung_horizon: {
+    len: 4900,
+    play(t) {
+      // Authentic Samsung Over the Horizon lush orchestral strings + crystal bell motif (D major)
+      const motif = [
+        [293.66, 0.00, 0.38], [329.63, 0.30, 0.38], [440.00, 0.62, 0.62],
+        [493.88, 1.15, 0.35], [587.33, 1.45, 0.78], [659.25, 2.15, 0.38],
+        [587.33, 2.48, 0.48], [440.00, 2.90, 0.48], [493.88, 3.32, 0.38],
+        [587.33, 3.66, 1.05]
+      ];
+      motif.forEach(([f, o, d]) => {
+        playInst('strings', f, t + o, d * 1.12, 0.11);
+        playInst('bell', f * 2, t + o, d * 0.95, 0.11);
+      });
+      [[146.83, 0.0, 2.1], [196.00, 2.1, 1.2], [146.83, 3.3, 1.45]].forEach(([f, o, d]) => {
+        playInst('strings', f, t + o, d, 0.095);
+      });
+    }
+  },
+  samsung_morning: {
+    len: 3700,
+    play(t) {
+      // Authentic bright cheerful Samsung Morning Flower alarm
+      const notes = [
+        [523.25, 0.00, 0.28], [659.25, 0.18, 0.28], [783.99, 0.36, 0.32],
+        [1046.5, 0.56, 0.45], [880.00, 0.90, 0.26], [783.99, 1.08, 0.38],
+        [659.25, 1.44, 0.26], [783.99, 1.62, 0.26], [880.00, 1.80, 0.28],
+        [1046.5, 2.02, 0.30], [1174.66, 2.24, 0.52], [1046.5, 2.70, 0.78]
+      ];
+      notes.forEach(([f, o, d]) => {
+        playInst('marimba', f, t + o, d, 0.22);
+        playInst('bell', f * 2, t + o, d * 0.6, 0.075);
+      });
+    }
+  },
+  apple_marimba: {
+    len: 2800,
+    play(t) {
+      // Authentic woody iPhone Marimba classic melody
+      const riff = [
+        [523.25, 0.00], [659.25, 0.155], [783.99, 0.31], [659.25, 0.465],
+        [880.00, 0.62], [783.99, 0.775], [659.25, 0.93], [523.25, 1.085],
+        [587.33, 1.395], [698.46, 1.55], [880.00, 1.705], [783.99, 1.86],
+        [659.25, 2.015], [587.33, 2.17], [523.25, 2.325]
+      ];
+      riff.forEach(([f, o]) => playInst('marimba', f, t + o, 0.22, 0.29));
+    }
+  },
+  apple_radar: {
+    len: 2100,
+    play(t) {
+      // Authentic punchy iPhone Radar cadence
+      [[1046.5,0.00],[880,0.19],[1046.5,0.38],[880,0.57],[1046.5,0.92],[880,1.11],[1046.5,1.30],[1174.66,1.49]].forEach(([f, o]) => {
+        playInst('radar', f, t + o, 0.145, 0.19);
+      });
+    }
+  },
+  apple_reflection: {
+    len: 3600,
+    play(t) {
+      // Authentic dreamy glassy iPhone Reflection bell-marimba chime
+      const seq = [
+        [783.99, 0.00, 0.65], [659.25, 0.20, 0.65], [987.77, 0.42, 0.75],
+        [1174.66, 0.68, 0.85], [987.77, 1.08, 0.70], [783.99, 1.40, 0.65],
+        [659.25, 1.76, 0.68], [880.00, 2.02, 0.72], [1046.5, 2.30, 1.10]
+      ];
+      seq.forEach(([f, o, d]) => {
+        playInst('bell', f, t + o, d, 0.16);
+        playInst('marimba', f * 0.5, t + o, d * 0.55, 0.10);
+      });
+    }
+  },
+  nokia_tune: {
+    len: 3600,
+    play(t) {
+      // Authentic classic Nokia Tune (Gran Vals) monophonic lead
+      const seq = [
+        [659.25, 0.00, 0.155], [587.33, 0.155, 0.155], [369.99, 0.31, 0.31], [415.30, 0.62, 0.31],
+        [554.37, 0.93, 0.155], [493.88, 1.085, 0.155], [293.66, 1.24, 0.31], [329.63, 1.55, 0.31],
+        [493.88, 1.86, 0.155], [440.00, 2.015, 0.155], [277.18, 2.17, 0.31], [329.63, 2.48, 0.31],
+        [440.00, 2.79, 0.62]
+      ];
+      seq.forEach(([f, o, d]) => playInst('nokia', f, t + o, d, 0.15));
+    }
+  },
+  xiaomi_mi: {
+    len: 2800,
+    play(t) {
+      // Authentic bright bouncy Xiaomi Mi Remix marimba + bubble pop sparkle
+      const seq = [
+        [587.33, 0.00, 0.18], [783.99, 0.16, 0.18], [880.00, 0.32, 0.18],
+        [1046.5, 0.48, 0.28], [880.00, 0.78, 0.18], [783.99, 0.94, 0.18],
+        [659.25, 1.10, 0.30], [783.99, 1.46, 0.18], [1046.5, 1.62, 0.18],
+        [1174.66, 1.78, 0.24], [1318.5, 2.02, 0.26], [1046.5, 2.28, 0.45]
+      ];
+      seq.forEach(([f, o, d]) => {
+        playInst('marimba', f, t + o, d, 0.26);
+        playInst('bubble', f * 1.5, t + o, 0.10, 0.06);
+      });
+      [[196.00, 0.0, 1.3], [261.63, 1.4, 1.2]].forEach(([f, o, d]) => playInst('strings', f, t + o, d, 0.075));
+    }
+  },
+  pixel_chime: {
+    len: 2800,
+    play(t) {
+      const seq = [
+        [523.25, 0.00, 0.55], [659.25, 0.18, 0.55], [783.99, 0.36, 0.65],
+        [1046.5, 0.72, 0.85], [783.99, 1.35, 0.55], [659.25, 1.60, 0.65], [523.25, 1.88, 0.75]
+      ];
+      seq.forEach(([f, o, d]) => scheduleTone(f, t + o, d, 'sine', 0.17));
+    }
+  },
+  // Extra helper-driven tones across every brand & style
+  we_wish: {
+    len: 5400,
+    play(t) {
+      const seq = [
+        [261.63,0.00,0.28],[349.23,0.30,0.28],[349.23,0.60,0.14],[392.00,0.75,0.14],[349.23,0.90,0.14],[329.63,1.05,0.14],
+        [293.66,1.20,0.28],[293.66,1.50,0.28],[293.66,1.80,0.28],[392.00,2.10,0.28],[392.00,2.40,0.14],[440.00,2.55,0.14],
+        [392.00,2.70,0.14],[349.23,2.85,0.14],[329.63,3.00,0.28],[261.63,3.30,0.28],[261.63,3.60,0.28],
+        [440.00,3.90,0.28],[440.00,4.20,0.14],[466.16,4.35,0.14],[440.00,4.50,0.14],[392.00,4.65,0.14],[349.23,4.80,0.38]
+      ];
+      seq.forEach(([f,o,d]) => playInst('bell',f*2,t+o,d*1.15,0.16));
+      for (let i=0;i<18;i++) scheduleSleighBell(t+i*0.30, 0.048);
+    }
+  },
+  happy_bday: {
+    len: 5600,
+    play(t) {
+      const seq = [
+        [261.63,0.00,0.22],[261.63,0.24,0.14],[293.66,0.40,0.40],[261.63,0.84,0.40],[349.23,1.28,0.40],[329.63,1.72,0.72],
+        [261.63,2.52,0.22],[261.63,2.76,0.14],[293.66,2.92,0.40],[261.63,3.36,0.40],[392.00,3.80,0.40],[349.23,4.24,0.82]
+      ];
+      seq.forEach(([f,o,d]) => { playInst('bell',f*2,t+o,d*1.1,0.16); playInst('strings',f,t+o,d,0.06); });
+    }
+  },
+  samsung_whistle: {
+    len: 2300,
+    play(t) {
+      const seq = [[1046.5,0.00,0.20,1318.5],[1318.5,0.24,0.18,null],[1567.98,0.48,0.28,null],[1318.5,0.80,0.22,1046.5],[1174.66,1.08,0.24,null],[1567.98,1.34,0.55,null]];
+      seq.forEach(([f,o,d,s]) => playInst('whistle',f,t+o,d,0.18,s));
+    }
+  },
+  samsung_bells: {
+    len: 2900,
+    play(t) {
+      const seq = [[783.99,0.00,0.55],[987.77,0.18,0.55],[1174.66,0.36,0.65],[1567.98,0.62,0.90],[1174.66,1.22,0.55],[987.77,1.44,0.55],[1318.5,1.72,0.95]];
+      seq.forEach(([f,o,d]) => playInst('bell',f,t+o,d,0.16));
+    }
+  },
+  samsung_breeze: {
+    len: 3200,
+    play(t) {
+      const seq = [[440,0.00,0.5],[554.37,0.32,0.5],[659.25,0.64,0.6],[880,1.00,0.8],[659.25,1.58,0.5],[587.33,1.92,0.55],[493.88,2.30,0.78]];
+      seq.forEach(([f,o,d]) => { playInst('marimba',f,t+o,d,0.20); playInst('strings',f,t+o,d,0.06); });
+    }
+  },
+  samsung_homecoming: {
+    len: 3400,
+    play(t) {
+      const seq = [[523.25,0.00,0.28],[659.25,0.22,0.28],[783.99,0.44,0.38],[659.25,0.80,0.26],[880,1.02,0.46],[783.99,1.46,0.36],[659.25,1.80,0.28],[587.33,2.04,0.30],[523.25,2.32,0.82]];
+      seq.forEach(([f,o,d]) => { playInst('marimba',f,t+o,d,0.22); playInst('strings',f*0.5,t+o,d,0.075); });
+    }
+  },
+  apple_opening: {
+    len: 3000,
+    play(t) {
+      const seq = [[523.25,0.00,0.22],[659.25,0.12,0.22],[783.99,0.24,0.24],[1046.5,0.36,0.48],[987.77,0.84,0.24],[783.99,1.02,0.24],[659.25,1.20,0.26],[880,1.44,0.28],[783.99,1.66,0.28],[659.25,1.88,0.30],[523.25,2.14,0.62]];
+      seq.forEach(([f,o,d]) => playInst('marimba',f,t+o,d,0.25));
+    }
+  },
+  apple_harp: {
+    len: 2900,
+    play(t) {
+      [523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.5].forEach((f,i) => playInst('bell',f,t+i*0.14,0.85,0.14));
+    }
+  },
+  apple_strum: {
+    len: 2700,
+    play(t) {
+      const chord1 = [261.63,329.63,392.00,493.88,587.33];
+      const chord2 = [220.00,261.63,329.63,392.00,523.25];
+      chord1.forEach((f,i) => playInst('marimba',f,t+i*0.048,1.05,0.16));
+      chord2.forEach((f,i) => playInst('marimba',f,t+1.18+i*0.048,1.15,0.16));
+    }
+  },
+  apple_tri_tone: {
+    len: 2200,
+    play(t) {
+      playInst('bell',659.25,t+0.00,0.35,0.20);
+      playInst('bell',783.99,t+0.13,0.35,0.20);
+      playInst('bell',1046.5,t+0.26,0.58,0.22);
+      playInst('bell',659.25,t+1.05,0.35,0.17);
+      playInst('bell',783.99,t+1.18,0.35,0.17);
+      playInst('bell',1046.5,t+1.31,0.58,0.18);
+    }
+  },
+  apple_sencha: {
+    len: 2900,
+    play(t) {
+      [[587.33,0.00],[739.99,0.16],[880,0.32],[1174.66,0.48],[987.77,0.72],[880,0.92],[739.99,1.12],[880,1.42],[1174.66,1.62],[1479.98,1.86]].forEach(([f,o]) => playInst('bell',f,t+o,0.50,0.15));
+    }
+  },
+  apple_apex: {
+    len: 2200,
+    play(t) {
+      [[880,0.00,0.14],[1108.73,0.16,0.14],[1318.5,0.32,0.26],[1108.73,0.64,0.14],[1318.5,0.80,0.14],[1760,0.96,0.38]].forEach(([f,o,d]) => playInst('radar',f,t+o,d,0.18));
+    }
+  },
+  nokia_espionage: {
+    len: 2600,
+    play(t) {
+      [[329.63,0.00,0.16],[349.23,0.18,0.16],[369.99,0.36,0.28],[392.00,0.72,0.16],[369.99,0.90,0.16],[329.63,1.08,0.35],[493.88,1.52,0.18],[466.16,1.72,0.18],[440.00,1.92,0.42]].forEach(([f,o,d]) => playInst('nokia',f,t+o,d,0.14));
+    }
+  },
+  nokia_kick: {
+    len: 1800,
+    play(t) {
+      [[440,0.00,0.12],[554.37,0.14,0.12],[659.25,0.28,0.14],[880,0.46,0.22],[659.25,0.78,0.12],[880,0.94,0.12],[1108.73,1.10,0.30]].forEach(([f,o,d]) => playInst('nokia',f,t+o,d,0.14));
+    }
+  },
+  nokia_msg: {
+    len: 2000,
+    play(t) {
+      // Authentic Nokia classic Morse SMS tone (beep-beep-beep, beep-beep, beep-beep-beep)
+      [0.00,0.11,0.22,0.52,0.68,0.98,1.09,1.20].forEach((o,i) => playInst('nokia',1396.91,t+o,i===3||i===4?0.13:0.075,0.14));
+    }
+  },
+  xiaomi_electronic: {
+    len: 2600,
+    play(t) {
+      [523.25,659.25,783.99,659.25,1046.5,783.99,987.77,783.99,1174.66,1046.5].forEach((f,i) => {
+        scheduleTone(f,t+i*0.18,0.16,'sawtooth',0.075);
+        scheduleTone(f*0.5,t+i*0.18,0.16,'sine',0.09);
+      });
+    }
+  },
+  xiaomi_guitar: {
+    len: 3000,
+    play(t) {
+      [[392.00,0.00,0.4],[493.88,0.20,0.4],[587.33,0.40,0.5],[783.99,0.65,0.6],[659.25,1.10,0.4],[587.33,1.40,0.4],[493.88,1.72,0.45],[587.33,2.04,0.65]].forEach(([f,o,d]) => {
+        scheduleTone(f,t+o,d,'triangle',0.20);
+      });
+    }
+  },
+  xiaomi_sunrise: {
+    len: 3400,
+    play(t) {
+      [[440,0.00,0.45],[523.25,0.34,0.45],[659.25,0.68,0.55],[783.99,1.08,0.55],[880,1.48,0.65],[1046.5,1.98,0.95]].forEach(([f,o,d]) => {
+        scheduleTone(f,t+o,d,'sine',0.16);
+        scheduleTone(f*1.5,t+o,d*0.6,'sine',0.045);
+      });
+    }
+  },
+  pixel_bright: {
+    len: 2800,
+    play(t) {
+      [[659.25,0.00,0.24],[783.99,0.22,0.24],[987.77,0.44,0.32],[1318.5,0.74,0.55],[1174.66,1.32,0.26],[987.77,1.58,0.30],[1046.5,1.92,0.65]].forEach(([f,o,d]) => {
+        scheduleTone(f,t+o,d,'triangle',0.18);
+      });
+    }
+  },
+  pixel_calm: {
+    len: 3200,
+    play(t) {
+      [[392.00,0.00,0.8],[493.88,0.55,0.8],[587.33,1.10,0.9],[659.25,1.75,1.0]].forEach(([f,o,d]) => {
+        scheduleTone(f,t+o,d,'sine',0.14);
+      });
+    }
+  },
+  oneplus_tune: {
+    len: 2800,
+    play(t) {
+      [[523.25,0.00,0.20],[659.25,0.18,0.20],[783.99,0.36,0.22],[1046.5,0.56,0.32],[783.99,0.94,0.18],[659.25,1.14,0.20],[880,1.36,0.32],[783.99,1.74,0.65]].forEach(([f,o,d]) => {
+        scheduleTone(f,t+o,d,'triangle',0.19);
+        scheduleTone(f*2,t+o,d*0.45,'sine',0.05);
+      });
+    }
+  },
+  huawei_tune: {
+    len: 3200,
+    play(t) {
+      [[523.25,0.00,0.32],[587.33,0.28,0.32],[659.25,0.56,0.42],[783.99,0.94,0.48],[659.25,1.42,0.32],[783.99,1.72,0.34],[1046.5,2.08,0.80]].forEach(([f,o,d]) => {
+        scheduleTone(f,t+o,d,'sine',0.17);
+        scheduleTone(f*2,t+o,d*0.5,'sine',0.05);
+      });
+    }
+  },
+  moto_hello: {
+    len: 2400,
+    play(t) {
+      [[440,0.00,0.14],[554.37,0.16,0.14],[659.25,0.32,0.16],[554.37,0.52,0.14],[880,0.72,0.32],[659.25,1.12,0.18],[880,1.34,0.18],[1108.73,1.56,0.45]].forEach(([f,o,d]) => {
+        scheduleTone(f,t+o,d,'sawtooth',0.08);
+      });
+    }
+  },
+  sony_xperia: {
+    len: 2800,
+    play(t) {
+      [[440,0.00,0.3],[523.25,0.24,0.3],[659.25,0.48,0.4],[783.99,0.84,0.5],[659.25,1.32,0.3],[523.25,1.60,0.35],[440,1.98,0.55]].forEach(([f,o,d]) => {
+        scheduleTone(f,t+o,d,'sine',0.17);
+      });
+    }
+  },
+  lg_life: {
+    len: 2800,
+    play(t) {
+      [[392.00,0.00,0.24],[493.88,0.22,0.24],[587.33,0.44,0.30],[783.99,0.72,0.42],[659.25,1.18,0.24],[587.33,1.42,0.24],[493.88,1.66,0.24],[587.33,1.92,0.55]].forEach(([f,o,d]) => {
+        scheduleTone(f,t+o,d,'triangle',0.19);
+      });
+    }
+  },
+  bb_spirit: {
+    len: 2400,
+    play(t) {
+      [[659.25,0.00,0.14],[659.25,0.18,0.14],[783.99,0.36,0.22],[659.25,0.68,0.14],[880,0.88,0.24],[783.99,1.22,0.22],[659.25,1.52,0.45]].forEach(([f,o,d]) => {
+        scheduleTone(f,t+o,d,'triangle',0.19);
+      });
+    }
+  },
+  mario_coin: {
+    len: 2200,
+    play(t) {
+      [[659.25,0.00,0.11],[659.25,0.13,0.11],[659.25,0.34,0.11],[523.25,0.52,0.11],[659.25,0.65,0.14],[783.99,0.88,0.28],[392.00,1.26,0.28],[987.77,1.64,0.10],[1318.5,1.74,0.32]].forEach(([f,o,d]) => {
+        scheduleTone(f,t+o,d,'square',0.085);
+      });
+    }
+  },
+  tetris_korobeiniki: {
+    len: 3600,
+    play(t) {
+      const seq = [
+        [659.25,0.00,0.28],[493.88,0.30,0.14],[523.25,0.45,0.14],[587.33,0.60,0.28],[523.25,0.90,0.14],[493.88,1.05,0.14],
+        [440.00,1.20,0.28],[440.00,1.50,0.14],[523.25,1.65,0.14],[659.25,1.80,0.28],[587.33,2.10,0.14],[523.25,2.25,0.14],
+        [493.88,2.40,0.36],[523.25,2.78,0.14],[587.33,2.93,0.24],[659.25,3.18,0.28]
+      ];
+      seq.forEach(([f,o,d]) => scheduleTone(f,t+o,d,'square',0.075));
+    }
+  },
+  zelda_lullaby: {
+    len: 2600,
+    play(t) {
+      [[440,0.00,0.16],[466.16,0.16,0.16],[493.88,0.32,0.16],[523.25,0.48,0.75],[587.33,1.32,0.16],[659.25,1.48,0.16],[783.99,1.64,0.72]].forEach(([f,o,d]) => {
+        scheduleTone(f,t+o,d,'triangle',0.20);
+        scheduleTone(f*2,t+o,d*0.5,'sine',0.05);
+      });
+    }
+  },
+  arcade_up: {
+    len: 1800,
+    play(t) {
+      [523.25,659.25,783.99,1046.5,1318.5,1567.98].forEach((f,i) => scheduleTone(f,t+i*0.09,0.14,'square',0.08));
+      [587.33,739.99,880,1174.66,1479.98,1760].forEach((f,i) => scheduleTone(f,t+0.75+i*0.09,0.14,'square',0.08));
+    }
+  },
+  beethoven_ode: {
+    len: 4200,
+    play(t) {
+      const seq = [
+        [659.25,0.00],[659.25,0.25],[698.46,0.50],[783.99,0.75],[783.99,1.00],[698.46,1.25],[659.25,1.50],[587.33,1.75],
+        [523.25,2.00],[523.25,2.25],[587.33,2.50],[659.25,2.75],[659.25,3.00],[587.33,3.34],[587.33,3.55]
+      ];
+      seq.forEach(([f,o]) => { scheduleTone(f,t+o,0.23,'triangle',0.19); scheduleTone(f*0.5,t+o,0.23,'sine',0.07); });
+    }
+  },
+  fur_elise: {
+    len: 3200,
+    play(t) {
+      const seq = [
+        [659.25,0.00],[622.25,0.18],[659.25,0.36],[622.25,0.54],[659.25,0.72],[493.88,0.90],
+        [587.33,1.08],[523.25,1.26],[440.00,1.46],[261.63,1.82],[329.63,2.00],[440.00,2.18],[493.88,2.40]
+      ];
+      seq.forEach(([f,o]) => { scheduleTone(f,t+o,0.30,'sine',0.17); scheduleTone(f*2,t+o,0.14,'sine',0.045); });
+    }
+  },
+  twinkle: {
+    len: 3400,
+    play(t) {
+      [[523.25,0.00],[523.25,0.28],[783.99,0.56],[783.99,0.84],[880,1.12],[880,1.40],[783.99,1.68],[698.46,2.10],[698.46,2.38],[659.25,2.66],[587.33,2.94]].forEach(([f,o]) => {
+        scheduleTone(f,t+o,0.32,'sine',0.16);
+      });
+    }
+  },
+  submarine: {
+    len: 2000,
+    play(t) {
+      scheduleTone(1244.51,t+0.00,1.2,'sine',0.20);
+      scheduleTone(1244.51,t+0.90,0.9,'sine',0.10);
+    }
+  },
+  siren_soft: {
+    len: 1600,
+    play(t) {
+      scheduleTone(660,t+0.00,0.45,'sawtooth',0.09,990);
+      scheduleTone(990,t+0.48,0.45,'sawtooth',0.09,660);
+      scheduleTone(660,t+0.96,0.45,'sawtooth',0.09,990);
+    }
+  },
+  digital_watch: {
+    len: 1400,
+    play(t) {
+      [0.00,0.10,0.20,0.30,0.65,0.75,0.85,0.95].forEach(o => scheduleTone(2093,t+o,0.05,'square',0.07));
+    }
+  },
+  aurora: {
+    len: 2100,
+    play(t) {
+      // Warm melodic sci-fi ringtone (C5 - E5 - G5 - B5 - G5 - E5)
+      scheduleTone(523.25, t + 0.00, 0.22, 'triangle', 0.20);
+      scheduleTone(659.25, t + 0.18, 0.22, 'triangle', 0.20);
+      scheduleTone(783.99, t + 0.36, 0.24, 'triangle', 0.22);
+      scheduleTone(987.77, t + 0.56, 0.38, 'sine', 0.20);
+      scheduleTone(261.63, t + 0.00, 0.85, 'sine', 0.09);
+      scheduleTone(783.99, t + 1.02, 0.22, 'triangle', 0.18);
+      scheduleTone(659.25, t + 1.22, 0.22, 'triangle', 0.18);
+      scheduleTone(523.25, t + 1.42, 0.42, 'sine', 0.18);
+    }
+  },
+  cyber: {
+    len: 1600,
+    play(t) {
+      const seq = [440, 554.37, 659.25, 880, 659.25, 880, 1108.73];
+      seq.forEach((f, i) => scheduleTone(f, t + i * 0.14, 0.18, 'sawtooth', 0.075));
+      scheduleTone(220, t + 0.0, 0.45, 'triangle', 0.10);
+      scheduleTone(277.18, t + 0.48, 0.5, 'triangle', 0.10);
+    }
+  },
+  chime: {
+    len: 2400,
+    play(t) {
+      scheduleTone(659.25, t + 0.00, 0.9, 'sine', 0.18);
+      scheduleTone(1318.5, t + 0.00, 0.5, 'sine', 0.05);
+      scheduleTone(523.25, t + 0.45, 0.95, 'sine', 0.17);
+      scheduleTone(587.33, t + 0.95, 0.95, 'sine', 0.17);
+      scheduleTone(392.00, t + 1.45, 0.85, 'sine', 0.18);
+    }
+  },
+  classic: {
+    len: 1200,
+    play(t) {
+      [0, 0.18, 0.36, 0.54].forEach(d => {
+        scheduleTone(880, t + d, 0.12, 'square', 0.10, 820);
+      });
+    }
+  },
+  samsung_s_bubbles: {
+    len: 1600,
+    play(t) {
+      [620, 830, 1080, 1340].forEach((f, i) => playInst('bubble', f, t + i * 0.12, 0.16, 0.22, f * 1.48));
+    }
+  }
+};
+
+const REAL_RINGTONES = {
+  // Holiday & Celebrations
+  jingle: 'https://archive.org/download/y-2mate.com-christmas-instrumental-ringtone-jingle-bell-instrumental-ringtone-new-creation/y2mate.com%20-%20Christmas%20Instrumental%20Ringtone%20%20Jingle%20Bell%20instrumental%20Ringtone%20%20New%20Creation.mp3',
+  we_wish: 'https://archive.org/download/jamendo-398848/01-1707458-Avalon%20Audio-We%20Wish%20You%20A%20Merry%20Christmas%20Logo%20Short.mp3',
+  happy_bday: 'https://archive.org/download/trampolinemag/bestringtones.net_happy-birthday-song-happy-birthday-ringtone.mp3',
+  // Samsung Galaxy (Original Stock Audio)
+  samsung_bubbles: 'https://archive.org/download/samsung-galaxy-m51-stock-ringtones-date-04-11-2020/Bubble_%28Samsung_Galaxy_M51%29.mp3',
+  samsung_s_bubbles: 'https://archive.org/download/samsung-galaxy-j7-prime-stock-ringtones-date-25-09-2016/S_Bubbles_notifications_%28Samsung_Galaxy_J7_Prime%29.mp3',
+  samsung_horizon: 'https://archive.org/download/SamsungOverTheHorizon/Samsung%20-%20Over%20the%20horizon.mp3',
+  samsung_morning: 'https://archive.org/download/samsung-galaxy-j7-prime-stock-ringtones-date-25-09-2016/Morning_Flower_%28Samsung_Galaxy_J7_Prime%29.mp3',
+  samsung_whistle: 'https://archive.org/download/SamsungWhistle_20140511/Samsung%20-%20Whistle.mp3',
+  samsung_bells: 'https://archive.org/download/samsung-galaxy-m51-stock-ringtones-date-04-11-2020/Classic_Bell_%28Samsung_Galaxy_M51%29.mp3',
+  samsung_breeze: 'https://archive.org/download/samsung-galaxy-j7-prime-stock-ringtones-date-25-09-2016/Evening_Breeze_%28Samsung_Galaxy_J7_Prime%29.mp3',
+  samsung_homecoming: 'https://archive.org/download/samsung-galaxy-m51-stock-ringtones-date-04-11-2020/Homecoming_%28Samsung_Galaxy_M51%29.mp3',
+  // Apple / iPhone (Original Audio)
+  apple_marimba: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/Marimba.mp3',
+  apple_radar: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/Radar.mp3',
+  apple_reflection: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/Reflection.mp3',
+  apple_opening: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/Opening.mp3',
+  apple_harp: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/Harp.mp3',
+  apple_strum: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/Strum.mp3',
+  apple_tri_tone: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/sms-received1.mp3',
+  apple_sencha: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/Sencha.mp3',
+  apple_apex: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/Apex.mp3',
+  // Nokia (Original Audio)
+  nokia_tune: 'https://archive.org/download/ultimate-nokia-ringtone-collection_202304/5.%202004%20-%20Poly%2C%20Audio%2C%20Mono/Nokia%20Tune%20%282004%20Version%29.mp3',
+  nokia_espionage: 'https://archive.org/download/ultimate-nokia-ringtone-collection_202304/7.%202006%20-%20Audio%2C%20Poly/Espionage%20%28Arranged%3B%202006%20Version%29.mp3',
+  nokia_msg: 'https://archive.org/download/nokiasmstoneringtonesforandroidmessagetones/Nokia%20SMS%20Tone%20Ringtones%20for%20Android%20Message%20Tones.mp3',
+  // Xiaomi / Redmi / POCO (Original MIUI Audio)
+  xiaomi_mi: 'https://raw.githubusercontent.com/ahmetack/miui-11-sound-pack/master/system/media/audio/ringtones/Mi.ogg',
+  xiaomi_electronic: 'https://raw.githubusercontent.com/ahmetack/miui-11-sound-pack/master/system/media/audio/ringtones/MiHouse.ogg',
+  xiaomi_guitar: 'https://raw.githubusercontent.com/ahmetack/miui-11-sound-pack/master/system/media/audio/ringtones/AcousticGuitar.ogg',
+  xiaomi_sunrise: 'https://raw.githubusercontent.com/ahmetack/miui-11-sound-pack/master/system/media/audio/ringtones/MountainSpring.ogg',
+  // Other Iconic Brands (Original Audio)
+  huawei_tune: 'https://archive.org/download/huawei-tune-living/huawei-tune-living.mp3',
+  moto_hello: 'https://archive.org/download/hellomoto15/hellomoto15.mp3',
+  sony_xperia: 'https://raw.githubusercontent.com/ahmetack/miui-11-sound-pack/master/system/media/audio/ringtones/Xperia.ogg',
+  bb_spirit: 'https://archive.org/download/blackberrymusicringtone/Blackberry%20music%20Ringtone.mp3',
+  // Retro & Classical (Real Recordings)
+  mario_coin: 'https://archive.org/download/samsung-galaxy-m51-stock-ringtones-date-04-11-2020/Coin_notifications_%28Samsung_Galaxy_M51%29.mp3',
+  tetris_korobeiniki: 'https://archive.org/download/tetris-theme-song/tetris%20theme%20song.mp3',
+  zelda_lullaby: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/Fanfare.mp3',
+  arcade_up: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/Pinball.mp3',
+  beethoven_ode: 'https://archive.org/download/odetojoysymphonyno.9ringtone/Ode%20To%20Joy%20-%20Symphony%20No.%209%20%28Ringtone%29.mp3',
+  fur_elise: 'https://archive.org/download/fureliseringtone/F%C3%BCr%20Elise%20%28Ringtone%29.mp3',
+  twinkle: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/Twinkle.mp3',
+  submarine: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/Sonar.mp3',
+  siren_soft: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/Alarm.mp3',
+  digital_watch: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/Digital.mp3',
+  // Google Pixel / Chimes / LUCAS Originals
+  pixel_chime: 'https://archive.org/download/samsung-galaxy-m51-stock-ringtones-date-04-11-2020/Chime_Time_%28Samsung_Galaxy_M51%29.mp3',
+  pixel_bright: 'https://archive.org/download/samsung-galaxy-j7-prime-stock-ringtones-date-25-09-2016/Bright_Morning_%28Samsung_Galaxy_J7_Prime%29.mp3',
+  pixel_calm: 'https://archive.org/download/samsung-galaxy-j7-prime-stock-ringtones-date-25-09-2016/Soft_Chimes_%28Samsung_Galaxy_J7_Prime%29.mp3',
+  aurora: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/Aurora.mp3',
+  cyber: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/Circuit.mp3',
+  chime: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/Chimes.mp3',
+  classic: 'https://raw.githubusercontent.com/extratone/macOSsystemsounds/main/mp3/Old%20Phone.mp3'
+};
+
+let alarmPlayToken = 0;
+
+function startSynthRingtone(style = 'aurora') {
+  initAudio();
+  if (!audioCtx) return;
+  const preset = RINGTONES[style] || RINGTONES.aurora;
+  const trigger = () => {
+    try {
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      preset.play(audioCtx.currentTime + 0.02);
+    } catch (e) {}
+  };
+  trigger();
+  activeAlarmLoop = setInterval(trigger, preset.len);
+}
+
+function stopTimerSound() {
+  alarmPlayToken++;
+  alarmRinging = false;
+  if (activeAlarmLoop) {
+    clearInterval(activeAlarmLoop);
+    activeAlarmLoop = null;
+  }
+  if (activeAlarmAutoStop) {
+    clearTimeout(activeAlarmAutoStop);
+    activeAlarmAutoStop = null;
+  }
+  if (activeAlarmAudio) {
+    try {
+      activeAlarmAudio.pause();
+      activeAlarmAudio.currentTime = 0;
+      activeAlarmAudio.src = '';
+    } catch (e) {}
+    activeAlarmAudio = null;
+  }
+  if (typeof renderTimers === 'function' && $('timers')) renderTimers();
+}
+
+async function playRealAudioUrl(url, token, fallbackStyle) {
+  try {
+    const audio = new Audio(url);
+    audio.loop = true;
+    audio.preload = 'auto';
+    audio.volume = 1.0;
+    audio.onerror = () => {
+      if (token !== alarmPlayToken || !alarmRinging) return;
+      activeAlarmAudio = null;
+      startSynthRingtone(fallbackStyle);
+    };
+    activeAlarmAudio = audio;
+    await audio.play();
+    if (token !== alarmPlayToken || !alarmRinging) {
+      audio.pause();
+      audio.src = '';
+      return true;
+    }
+    return true;
+  } catch (e) {
+    if (token !== alarmPlayToken || !alarmRinging) return true;
+    console.warn('Real ringtone failed to play, falling back.', e);
+    activeAlarmAudio = null;
+    return false;
   }
 }
 
-document.body.addEventListener('click', initAudio, { once: true });
+async function playTimerSound(forceStyle = null) {
+  stopTimerSound();
+  const token = alarmPlayToken;
+  initAudio();
+  alarmRinging = true;
+  const chosen = forceStyle || ringtoneTone || 'samsung_bubbles';
+
+  // Auto-stop after 60 seconds if left unattended
+  activeAlarmAutoStop = setTimeout(() => {
+    stopTimerSound();
+    timers = timers.filter(t => !t.done);
+    renderTimers();
+  }, 60000);
+
+  if (chosen === 'custom') {
+    const custom = await loadCustomRingtone();
+    if (token !== alarmPlayToken || !alarmRinging) return;
+    if (custom && custom.url) {
+      const ok = await playRealAudioUrl(custom.url, token, 'aurora');
+      if (ok) return;
+    }
+    if (token === alarmPlayToken && alarmRinging) startSynthRingtone('aurora');
+    return;
+  }
+
+  const realUrl = REAL_RINGTONES[chosen];
+  if (realUrl) {
+    const ok = await playRealAudioUrl(realUrl, token, chosen);
+    if (ok) return;
+  }
+
+  if (token === alarmPlayToken && alarmRinging) {
+    startSynthRingtone(chosen);
+  }
+}
+
+// Unlock audio on user gestures so timers ring reliably later
+['click', 'pointerdown', 'keydown'].forEach(ev => {
+  document.body.addEventListener(ev, initAudio, { passive: true });
+});
+loadCustomRingtone().then(() => updateRingtoneUI()).catch(() => {});
 
 /* ============================================================
    Chat History & Sharing (SVG Icons)
@@ -881,8 +2026,8 @@ function handleFile(file) {
   const isAudio = file.type.startsWith('audio/') || file.name.match(/\.(mp3|wav|ogg|m4a)$/i);
 
   if (isAudio) {
-    if (file.size > 2 * 1024 * 1024) {
-      alert("Audio file is too large! Please choose an MP3 under 2MB.");
+    if (file.size > 10 * 1024 * 1024) {
+      alert("Audio file is too large! Please choose an audio file under 10MB.");
       return;
     }
   } else if (!isImage && !isPdf && !isText) {
@@ -943,11 +2088,14 @@ $('removeFileBtn').onclick = () => {
 
 /* ---------- Boot & Onboarding ---------- */
 $('bootCreator').textContent = ('CREATED BY ' + CONFIG.creator.name + ' · ' + CONFIG.creator.title).toUpperCase();
+$('bootCreator').style.display = '';
 
-if (userName) {
-  $('bootName').value = userName;
-  $('bootBtn').textContent = '▶ CONTINUE';
+if (userName && userName.toLowerCase() === 'beza') {
+  userName = '';
+  store.set('lucas.name', '');
 }
+$('bootName').value = '';
+$('bootBtn').textContent = '▶ INITIALIZE';
 
 $('bootBtn').onclick = () => {
   initAudio();
@@ -960,6 +2108,11 @@ $('bootBtn').onclick = () => {
       store.set('lucas.namePron', '');
     }
     if (!userNamePron) awaiting = 'pronunciation';
+  } else {
+    userName = '';
+    store.set('lucas.name', '');
+    userNamePron = '';
+    store.set('lucas.namePron', '');
   }
   $('boot').classList.add('hide');
   showOperator();
@@ -986,10 +2139,6 @@ $('bootBtn').onclick = () => {
       const greeting = `Welcome back, ${U()}. LUCAS at your service.`;
       addBubble('lucas', greeting);
       speak(greeting);
-    }
-
-    if (!CONFIG.llm.apiKey && isNew) {
-      setTimeout(() => addBubble('sys', 'No API key set. Click ⚙ SETTINGS to connect the language core.'), 1500);
     }
   }, 600);
 };
@@ -1800,9 +2949,26 @@ function parseDuration(str){
   return Math.round(ms);
 }
 function fmtDur(ms){ const s = Math.max(0, Math.round(ms/1000)); return `${pad(Math.floor(s/60))}:${pad(s%60)}`; }
+function fmtDurWords(ms){
+  const totalSec = Math.max(1, Math.round(ms/1000));
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  const parts = [];
+  if (h) parts.push(`${h} hour${h>1?'s':''}`);
+  if (m) parts.push(`${m} minute${m>1?'s':''}`);
+  if (s) parts.push(`${s} second${s>1?'s':''}`);
+  return parts.join(' ');
+}
+function dismissTimer(idx){
+  stopTimerSound();
+  if (idx == null) timers = timers.filter(t => !t.done);
+  else timers.splice(idx, 1);
+  renderTimers();
+}
 function renderTimers(){
-  $('timers').innerHTML = timers.map(t =>
-    `<div class="tmr${t.done?' fin':''}">⏱ ${t.label?esc(t.label)+' · ':''}${t.done?'DONE':fmtDur(t.end-Date.now())}</div>`).join('');
+  $('timers').innerHTML = timers.map((t, i) =>
+    `<div class="tmr${t.done?' fin':''}"${t.done?` onclick="dismissTimer(${i})" title="Click to stop ringtone"`:''}>⏱ ${t.label?esc(t.label)+' · ':''}${t.done?'RINGING':fmtDur(t.end-Date.now())}${t.done?' <button class="tstop" onclick="event.stopPropagation();dismissTimer('+i+')">STOP</button>':''}</div>`).join('');
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 setInterval(() => {
@@ -1812,10 +2978,10 @@ setInterval(() => {
     if (!t.done && now >= t.end){
       t.done = true;
       const msg = t.label ? `Reminder, ${U()}: ${t.label}.` : `${U()}, your timer is complete.`;
-      lucasLog(msg); speak(msg); playTimerSound();
+      lucasLog(msg + ' (Click STOP on the timer badge or type "stop alarm" to silence the ringtone.)');
+      playTimerSound();
     }
   });
-  timers = timers.filter(t => !(t.done && now - t.end > 5000));
   renderTimers();
 }, 500);
 
@@ -1966,16 +3132,22 @@ async function processCommand(text){
   if (/fact|did you know/.test(t)) return pick(FACTS);
 
   if (/^(help|commands|what can you do)/.test(t))
-    return 'I can: status report, weather, time/date, schedule, briefing, add/complete/list tasks, set a timer, tell a joke or fact, do math (e.g. "15% of 200"). For anything else, I use my language core — add an API key in Settings.';
+    return 'I can: status report, weather, time/date, schedule, briefing, add/complete/list tasks, set a timer, tell a joke or fact, and do math (e.g. "15% of 200").';
+
+  if (/^(stop alarm|stop timer|stop ringtone|stop ring|dismiss alarm|turn off alarm|silence alarm|stop)$/.test(t) && (alarmRinging || timers.some(x=>x.done))){
+    dismissTimer();
+    return 'Ringtone stopped.';
+  }
 
   if (/timer|remind me/.test(t)){
+    initAudio();
     const ms = parseDuration(t);
-    if (!ms) return 'For how long? e.g. "set a timer for 5 minutes".';
+    if (!ms) return 'For how long? e.g. "set a timer for 10 seconds" or "5 minutes".';
     const remind = text.match(/remind me (?:to |about |that )?(.+?)\s+(?:in|after)\s+(.+)$/i);
     const label = remind ? remind[1] : '';
     timers.push({ label, end: Date.now()+ms, done:false });
     renderTimers();
-    return `Timer set for ${Math.round(ms/60000)} minute${ms>=120000?'s':''}${label?`, to ${label}`:''}.`;
+    return `Timer set for ${fmtDurWords(ms)}${label?`, to ${label}`:''}. Ringtone armed.`;
   }
 
   const noteM = text.match(/^(?:take a note|note|remember)(?: that)?[:,\s]+(.+)$/i);
@@ -2008,12 +3180,12 @@ async function handleInput(text){
 
   if (awaiting === 'confirm_alarm') {
     if (/yes|yeah|sure|set it|do it/i.test(text)) {
-      localStorage.setItem('lucas.timerSound', window.pendingAlarmData);
-      lucasLog(`Success! I've set "${window.pendingAlarmName}" as your timer alarm.`);
-      speak("Success! I've set it as your timer alarm.");
+      await saveCustomRingtone(window.pendingAlarmData, window.pendingAlarmName);
+      lucasLog(`Success! I've set "${window.pendingAlarmName}" as your looping timer ringtone.`);
+      speak("Success! I've set it as your timer ringtone.");
     } else {
-      lucasLog("Alright, I'll keep the default sci-fi beep for now.");
-      speak("Alright, I'll keep the default sci-fi beep for now.");
+      lucasLog("Alright, I'll keep your current ringtone.");
+      speak("Alright, I'll keep your current ringtone.");
     }
     awaiting = null;
     window.pendingAlarmData = null;
@@ -2048,15 +3220,15 @@ async function handleInput(text){
   }
 
   if (fileToSend && fileToSend.isAudio) {
-    if (/alarm|timer|sound/i.test(text)) {
-       localStorage.setItem('lucas.timerSound', fileToSend.data);
-       lucasLog(`Done! I've saved "${fileToSend.name}" as your new timer alarm, ${U()}.`);
-       speak(`Done! I've saved it as your new timer alarm.`);
+    if (/alarm|timer|sound|ring|song/i.test(text)) {
+       await saveCustomRingtone(fileToSend.data, fileToSend.name);
+       lucasLog(`Done! I've saved "${fileToSend.name}" as your looping timer ringtone, ${U()}.`);
+       speak(`Done! I've saved it as your timer ringtone.`);
     } else {
        window.pendingAlarmData = fileToSend.data;
        window.pendingAlarmName = fileToSend.name;
        awaiting = 'confirm_alarm';
-       const ask = `I received the audio file "${fileToSend.name}". Would you like me to set this as your timer alarm? Say yes or no.`;
+       const ask = `I received the audio file "${fileToSend.name}". Would you like me to set this as your timer ringtone? Say yes or no.`;
        lucasLog(ask);
        speak(ask);
     }
@@ -2088,14 +3260,14 @@ async function handleInput(text){
     if (fileToSend.isText) {
       const w = fileToSend.data.split(/\s+/).length;
       const l = fileToSend.data.split('\n').length;
-      lucasLog(`I received the text file "${fileToSend.name}". It has ${l} lines and ${w} words.\n\nHere is a snippet:\n\`\`\`\n${fileToSend.data.slice(0, 400)}...\n\`\`\`\n\n*(Add an API key in ⚙ SETTINGS for full analysis!)*`);
+      lucasLog(`I received the text file "${fileToSend.name}". It has ${l} lines and ${w} words.\n\nHere is a snippet:\n\`\`\`\n${fileToSend.data.slice(0, 400)}...\n\`\`\``);
     } else {
-      lucasLog(`I received your file "${fileToSend.name}", but I need an API key in ⚙ SETTINGS to analyze images or PDFs, ${U()}.`);
+      lucasLog(`I received your file "${fileToSend.name}", ${U()}.`);
     }
     return;
   }
 
-  lucasLog(`I need an API key in ⚙ SETTINGS to process complex requests, ${U()}.`);
+  lucasLog(`Got it, ${U()}. Try asking for status, weather, time, tasks, a timer, a joke, a fact, or math.`);
 }
 function submitCmd(){
   const v = $('cmdInput').value;
@@ -2126,48 +3298,56 @@ $('quick').addEventListener('click', e => { const b = e.target.closest('.q'); if
 
 /* settings */
 $('settingsBtn').onclick = () => {
-  $('cfgProvider').value = CONFIG.llm.provider;
-  $('cfgKey').value = CONFIG.llm.apiKey;
-  $('cfgModel').value = CONFIG.llm.model;
-  $('cfgSys').value = CONFIG.llm.system;
-  $('cfgElevenKey').value = CONFIG.elevenLabs.apiKey;
-  $('cfgElevenVoice').value = CONFIG.elevenLabs.voiceId;
+  $('cfgRingtone').value = ringtoneTone;
+  $('cfgSound').value = '';
+  updateRingtoneUI();
   $('settings').classList.add('open');
 };
 $('settingsBtnTop').onclick = $('settingsBtn').onclick;
 
-$('cfgCancel').onclick = () => $('settings').classList.remove('open');
-$('cfgSave').onclick = () => {
-  CONFIG.llm.provider = $('cfgProvider').value;
-  CONFIG.llm.apiKey = $('cfgKey').value.trim();
-  CONFIG.llm.model = $('cfgModel').value.trim() || (CONFIG.llm.provider === 'gemini' ? 'gemini-1.5-flash' : CONFIG.llm.provider === 'groq' ? 'llama3-8b-8192' : 'claude-sonnet-4-5');
-  CONFIG.llm.system = $('cfgSys').value.trim() || CONFIG.llm.system;
-  CONFIG.elevenLabs.apiKey = $('cfgElevenKey').value.trim();
-  CONFIG.elevenLabs.voiceId = $('cfgElevenVoice').value.trim() || 'pNInz6obpgDQGcFmaJgB';
+$('cfgRingtone').onchange = () => {
+  ringtoneTone = $('cfgRingtone').value;
+  store.set('lucas.ringtone', ringtoneTone);
+};
+$('cfgTestSound').onclick = () => {
+  playTimerSound($('cfgRingtone').value);
+};
+$('cfgStopSound').onclick = () => {
+  stopTimerSound();
+};
+$('cfgClearSound').onclick = async () => {
+  await clearCustomRingtone();
+  sysLog('Custom timer song removed. Using built-in ringtone.');
+};
+$('cfgSound').onchange = async () => {
+  const soundFile = $('cfgSound').files[0];
+  if (!soundFile) return;
+  if (soundFile.size > 10 * 1024 * 1024) {
+    alert("Audio file is too large! Please choose an audio file under 10MB.");
+    $('cfgSound').value = '';
+    return;
+  }
+  await saveCustomRingtone(soundFile, soundFile.name);
+  sysLog(`Saved "${soundFile.name}" as your timer ringtone.`);
+};
 
-  store.set('lucas.provider', CONFIG.llm.provider);
-  store.set('lucas.apiKey', CONFIG.llm.apiKey);
-  store.set('lucas.model', CONFIG.llm.model);
-  store.set('lucas.sys', CONFIG.llm.system);
-  store.set('lucas.elevenKey', CONFIG.elevenLabs.apiKey);
-  store.set('lucas.elevenVoice', CONFIG.elevenLabs.voiceId);
+$('cfgCancel').onclick = () => { stopTimerSound(); $('settings').classList.remove('open'); };
+$('cfgSave').onclick = async () => {
+  ringtoneTone = $('cfgRingtone').value || 'samsung_bubbles';
+  store.set('lucas.ringtone', ringtoneTone);
 
   const soundFile = $('cfgSound').files[0];
   if (soundFile) {
-    if (soundFile.size > 2 * 1024 * 1024) {
-      alert("Audio file is too large! Please choose an MP3 under 2MB to prevent browser storage errors.");
+    if (soundFile.size > 10 * 1024 * 1024) {
+      alert("Audio file is too large! Please choose an audio file under 10MB.");
     } else {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        localStorage.setItem('lucas.timerSound', e.target.result);
-      };
-      reader.readAsDataURL(soundFile);
+      await saveCustomRingtone(soundFile, soundFile.name);
     }
   }
 
+  stopTimerSound();
   $('settings').classList.remove('open');
-  updateLLMPill();
-  sysLog(CONFIG.llm.apiKey ? 'Language core connected. API active.' : 'Language core disconnected.');
+  sysLog('Settings saved.');
 };
 function updateLLMPill(){
   const c = $('pillLLM');
